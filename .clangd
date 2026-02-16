@@ -1,0 +1,10 @@
+CompileFlags:
+  CompilationDatabase: .
+  Add:
+    - -I/Users/shah256/Desktop/personal/xv6-labs-2025
+    - -include
+    - kernel/types.h
+    - -ffreestanding
+    - -nostdlib
+  Remove:
+    - -mcmodel=medany
