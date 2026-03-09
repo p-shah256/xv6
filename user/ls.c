@@ -57,7 +57,9 @@ ls(char *path)
     strcpy(buf, path);
     p = buf+strlen(buf);
     *p++ = '/';
-    while(read(fd, &de, sizeof(de)) == sizeof(de)){
+    // generally on systems like linux, reading a dir is prohibited and you must
+    // use readdir but on xv6 dirs are just files with dirent
+    while(read(fd, &de, sizeof(de)) == sizeof(de)){ 
       if(de.inum == 0)
         continue;
       memmove(p, de.name, DIRSIZ);
